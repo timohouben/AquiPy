@@ -1,0 +1,45 @@
+image: continuumio/miniconda3:latest
+before_script:
+  - conda env create -f aquipy_env.yml
+  - source activate aquipy
+  - pip3 install rasterio==1.3.4
+  - pip3 install pysheds==0.2.7
+  - pip3 install seaborn==0.11.2
+  - pip3 install fiona==1.8.20
+  - pip3 install shapely==1.7.1
+  - pip3 install pygam==0.8.0
+  - pip3 install geopandas==0.10.2
+  - pip3 install rtree==1.0.1
+
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  script:
+    - python setup.py install
+    - python tests/test_aquipy.py
+    - python tests/test_spatial.py
+    - python tests/test_analysis.py
+    - python tests/test_fll.py
+    - python tests/test_netcdf_helpers.py
+  tags:
+    - ufz-intranet
+
+pages:
+  stage: deploy
+  script:
+    - pip install sphinx_rtd_theme
+    - conda install -c anaconda sphinx
+    - conda install -c conda-forge sphinx-gallery
+    #- sphinx-apidoc -o docs/sphinx/source aquipy/
+    - sphinx-build docs/sphinx/source docs/sphinx/_build
+    - mkdir .public
+    - cp -r docs/sphinx/_build/* .public
+    - mv .public public
+  artifacts:
+    paths:
+    - public
+  only:
+    - master

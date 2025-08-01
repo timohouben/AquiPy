@@ -1,0 +1,53 @@
+# spyder/jupyter/vscode/IDE related
+.ipynb_checkpoints
+.spyproject
+__pycache__
+*/__pycache__
+*/.ipynb_checkpoints
+*/.spyproject
+*/__pycache__
+*.pyc
+.gitignore~
+*.code-workspace
+.vscode
+*.vscode
+.vscode/*
+.Rhistory
+
+# binaries
+*.pdf
+*.ppt
+*.pptx
+
+# OS related
+*.DS_Store
+
+# temporary files
+tmp
+
+maps/
+models/
+results/
+data/*/*png
+data/*/*png
+example_output/*.png
+
+# builds
+*AquiPy.egg*
+*dist
+*build*
+auto_examples/
+
+# sphinx doc
+docs/sphinx/auto_examples/
+
+# other files
+/data/spaital/fll/fll.csv
+
+# other folders
+/development_scripts
+/development_scripts/*
+
+# SLURM output
+*.ERR
+*.OUT

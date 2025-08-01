@@ -1,0 +1,37 @@
+image: condaforge/miniforge3:latest
+before_script:
+  - mamba env create -f aquipy_env.yml
+  - source activate aquipy
+
+stages:
+  - test
+  - deploy
+
+test:
+  stage: test
+  script:
+    - python setup.py install
+    - python tests/test_aquipy.py
+    - python tests/test_spatial.py
+    - python tests/test_analysis.py
+    - python tests/test_fll.py
+    - python tests/test_netcdf_helpers.py
+  tags:
+    - ufz-intranet
+
+pages:
+  stage: deploy
+  script:
+    - pip install sphinx_rtd_theme
+    - mamba install -c anaconda sphinx
+    - mamba install -c conda-forge sphinx-gallery
+    #- sphinx-apidoc -o docs/sphinx/source aquipy/
+    - sphinx-build docs/sphinx/source docs/sphinx/_build
+    - mkdir .public
+    - cp -r docs/sphinx/_build/* .public
+    - mv .public public
+  artifacts:
+    paths:
+    - public
+  only:
+    - master
