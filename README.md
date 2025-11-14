@@ -36,3 +36,8 @@ python3 setup.py install
 # Documentation
 
 Check out the documentation in the respective folder.
+
+# Citation
+If you use this code and publish your results, please cite as follows:
+
+Houben, T. (2025). timohouben/AquiPy: HESS-v0.1 (0.1). Zenodo. https://doi.org/10.5281/zenodo.17610248
